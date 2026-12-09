@@ -59,6 +59,16 @@ public class BcryptPasswordAuthenticator implements Authenticator {
         context.getAuthenticationSession().setAuthNote(
                 AuthenticationManager.FORM_USERNAME, username);
 
+        String rememberMe = formData.getFirst("rememberMe");
+        boolean remember = context.getRealm().isRememberMe()
+                && rememberMe != null && rememberMe.equalsIgnoreCase("on");
+        if (remember) {
+            context.getAuthenticationSession().setAuthNote(Details.REMEMBER_ME, "true");
+            context.getEvent().detail(Details.REMEMBER_ME, "true");
+        } else {
+            context.getAuthenticationSession().removeAuthNote(Details.REMEMBER_ME);
+        }
+
         // Look up user by username then email
         UserModel user = context.getSession().users()
                 .getUserByUsername(context.getRealm(), username);
