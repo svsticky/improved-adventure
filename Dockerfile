@@ -6,7 +6,7 @@ COPY providers/ /opt/keycloak/providers/
 
 RUN /opt/keycloak/bin/kc.sh build
 
-FROM quay.io/keycloak/keycloak:26.8.2
+FROM quay.io/keycloak/keycloak:26.8.3
 
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 
